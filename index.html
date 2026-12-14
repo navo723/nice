@@ -96,7 +96,6 @@
       outline: 0;
     }
 
-    /* Hide native playback controls if the browser exposes them. */
     #troll-video::-webkit-media-controls,
     #troll-video::-webkit-media-controls-panel,
     #troll-video::-webkit-media-controls-enclosure {
@@ -114,7 +113,7 @@
 <body>
 
   <div id="question">
-    <h1>Do you want to go in?</h1>
+    <h1>Do you want to have a merry Christmas?</h1>
     <div class="buttons">
       <button id="yes">Yes</button>
       <button id="no">No</button>
@@ -134,10 +133,8 @@
       question.style.display = 'none';
       videoContainer.style.display = 'block';
 
-      // Request fullscreen from the button click so the browser permits it.
       if (videoContainer.requestFullscreen) {
         videoContainer.requestFullscreen().catch(() => {
-          // The video still fills the page if fullscreen permission is denied.
         });
       }
 
@@ -147,10 +144,8 @@
       trollVideo.play().catch(() => {});
     }
 
-    // The video automatically repeats until the page is exited.
     document.getElementById('yes').addEventListener('click', startVideo);
 
-    // Leave this page when the user chooses No.
     document.getElementById('no').addEventListener('click', () => {
       window.location.replace('about:blank');
     });
